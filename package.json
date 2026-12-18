@@ -1,0 +1,307 @@
+{
+  "name": "dead-code-detector",
+  "displayName": "Dead Code Detector",
+  "description": "Find unused local declarations and unreachable code in JavaScript and TypeScript.",
+  "publisher": "yesss-star",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "keywords": [
+    "javascript",
+    "typescript",
+    "static analysis",
+    "dead code"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YESSS-STAR/dead-code-detector.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YESSS-STAR/dead-code-detector/issues"
+  },
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#111827",
+    "theme": "dark"
+  },
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "deadCodeDetector.scanWorkspace",
+        "title": "Scan Workspace",
+        "category": "Dead Code Detector",
+        "icon": "$(search)"
+      },
+      {
+        "command": "deadCodeDetector.cancelScan",
+        "title": "Cancel Scan",
+        "category": "Dead Code Detector",
+        "icon": "$(stop-circle)"
+      },
+      {
+        "command": "deadCodeDetector.scanFile",
+        "title": "Scan Current File",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.scanOpen",
+        "title": "Scan Open Documents",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.scanFolder",
+        "title": "Scan Folder",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.search",
+        "title": "Search Findings",
+        "category": "Dead Code Detector",
+        "icon": "$(filter)"
+      },
+      {
+        "command": "deadCodeDetector.filter",
+        "title": "Filter by Priority and Confidence",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.group",
+        "title": "Toggle Grouping by File or Category",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.exportReport",
+        "title": "Export Report",
+        "category": "Dead Code Detector",
+        "icon": "$(save)"
+      },
+      {
+        "command": "deadCodeDetector.openFinding",
+        "title": "Open Finding",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.ignoreFinding",
+        "title": "Ignore Finding",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.disableRule",
+        "title": "Disable Finding Rule",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.resetIgnored",
+        "title": "Reset Ignored Findings",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.removeSelected",
+        "title": "Preview Selected Removals",
+        "category": "Dead Code Detector"
+      },
+      {
+        "command": "deadCodeDetector.previewRemoval",
+        "title": "Preview Removal",
+        "category": "Dead Code Detector"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "deadCodeDetector",
+          "title": "Dead Code Detector",
+          "icon": "assets/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "deadCodeDetector": [
+        {
+          "id": "deadCodeDetector.dashboard",
+          "name": "Findings"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "deadCodeDetector.scanWorkspace",
+          "when": "view == deadCodeDetector.dashboard",
+          "group": "navigation@0"
+        },
+        {
+          "command": "deadCodeDetector.cancelScan",
+          "when": "view == deadCodeDetector.dashboard",
+          "group": "navigation@1"
+        },
+        {
+          "command": "deadCodeDetector.search",
+          "when": "view == deadCodeDetector.dashboard",
+          "group": "navigation@2"
+        },
+        {
+          "command": "deadCodeDetector.exportReport",
+          "when": "view == deadCodeDetector.dashboard",
+          "group": "navigation@3"
+        },
+        {
+          "command": "deadCodeDetector.filter",
+          "when": "view == deadCodeDetector.dashboard",
+          "group": "1_actions"
+        },
+        {
+          "command": "deadCodeDetector.group",
+          "when": "view == deadCodeDetector.dashboard",
+          "group": "1_actions"
+        },
+        {
+          "command": "deadCodeDetector.removeSelected",
+          "when": "view == deadCodeDetector.dashboard",
+          "group": "1_actions"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "deadCodeDetector.scanFolder",
+          "when": "explorerResourceIsFolder && resourceScheme == file",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "deadCodeDetector.ignoreFinding",
+          "when": "view == deadCodeDetector.dashboard && viewItem == finding"
+        },
+        {
+          "command": "deadCodeDetector.disableRule",
+          "when": "view == deadCodeDetector.dashboard && viewItem == finding"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "deadCodeDetector.openFinding",
+          "when": "false"
+        },
+        {
+          "command": "deadCodeDetector.ignoreFinding",
+          "when": "false"
+        },
+        {
+          "command": "deadCodeDetector.disableRule",
+          "when": "false"
+        },
+        {
+          "command": "deadCodeDetector.previewRemoval",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Dead Code Detector",
+      "properties": {
+        "deadCodeDetector.mode": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "save",
+            "edit"
+          ],
+          "default": "save",
+          "description": "Scan only on demand, on save, or while editing.",
+          "scope": "resource"
+        },
+        "deadCodeDetector.debounceMs": {
+          "type": "integer",
+          "default": 550,
+          "minimum": 150,
+          "maximum": 5000,
+          "description": "Delay before analyzing a changed document in edit mode.",
+          "scope": "resource"
+        },
+        "deadCodeDetector.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Additional workspace-relative gitignore-style patterns.",
+          "scope": "resource"
+        },
+        "deadCodeDetector.disabledRules": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Rule IDs to omit from analysis.",
+          "scope": "resource"
+        },
+        "deadCodeDetector.maxFiles": {
+          "type": "integer",
+          "default": 5000,
+          "minimum": 1,
+          "maximum": 50000,
+          "description": "Maximum files checked per root during a folder or workspace scan.",
+          "scope": "resource"
+        },
+        "deadCodeDetector.maxFileBytes": {
+          "type": "integer",
+          "default": 512000,
+          "minimum": 1024,
+          "maximum": 2000000,
+          "description": "Maximum UTF-8 source file size in bytes.",
+          "scope": "resource"
+        },
+        "deadCodeDetector.decorations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show theme-aware markers in the overview ruler.",
+          "scope": "resource"
+        },
+        "deadCodeDetector.projectAnalysis": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "During full scans, report potential unused modules and exports in the relative import graph."
+        },
+        "deadCodeDetector.offerTestTask": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window",
+          "description": "After approved removals, offer to run an existing task in the Test group. The task starts only after selection."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test --test-isolation=none test/*.test.cjs",
+    "test:integration": "node scripts/test-integration.cjs",
+    "benchmark": "npm run build && node scripts/benchmark.cjs",
+    "vscode:prepublish": "npm run build"
+  },
+  "dependencies": {
+    "typescript": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz"
+  }
+}
